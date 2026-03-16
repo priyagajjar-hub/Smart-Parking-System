@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login | Smart Parking</title>
+    <style>
+        body { background: #0f0f0f; color: white; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-card { background: #1a1a1a; padding: 40px; border-radius: 15px; border-top: 5px solid #00e676; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 320px; text-align: center; }
+        input { width: 100%; padding: 12px; margin: 10px 0; background: #000; border: 1px solid #333; color: white; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #00e676; border: none; color: black; font-weight: bold; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+        .back { display: block; margin-top: 20px; color: #666; text-decoration: none; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>🔒 Admin Login</h2>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username (admin)" required>
+            <input type="password" name="password" placeholder="Password (1234)" required>
+            <button type="submit">Access Secure Logs</button>
+        </form>
+        <a href="/" class="back">← Return to Public Dashboard</a>
+    </div>
+</body>
+</html>

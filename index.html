@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Parking Command Center</title>
+    <style>
+        body { 
+            background: #0f0f0f; 
+            color: white; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+        }
+        .header { 
+            width: 100%; 
+            padding: 20px; 
+            background: #1a1a1a; 
+            border-bottom: 2px solid #00e676; 
+            text-align: center; 
+        }
+        .stats-row { 
+            display: flex; 
+            gap: 20px; 
+            margin: 20px; 
+        }
+        .card { 
+            background: #1e1e1e; 
+            padding: 20px; 
+            border-radius: 12px; 
+            min-width: 180px; 
+            border-left: 5px solid #00e676; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .card.occupied { border-left-color: #ff1744; }
+        .card.total { border-left-color: #2979ff; }
+        
+        .card h3 { margin: 0; font-size: 13px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+        .card p { margin: 10px 0 0; font-size: 32px; font-weight: bold; color: #fff; }
+        
+        .video-container { 
+            position: relative; 
+            border: 4px solid #333; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            box-shadow: 0 0 40px rgba(0, 230, 118, 0.1); 
+            background: #000;
+        }
+        .live-tag { 
+            position: absolute; 
+            top: 20px; 
+            left: 20px; 
+            background: rgba(255, 23, 68, 0.9); 
+            padding: 6px 12px; 
+            border-radius: 4px; 
+            font-size: 12px; 
+            font-weight: bold; 
+            z-index: 10;
+            animation: blink 1.5s infinite; 
+        }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🅿️ SMART PARKING AI DASHBOARD</h1>
+    </div>
+
+    <div class="stats-row">
+        <div class="card">
+            <h3>Available Spots</h3>
+            <p id="free-count">0</p>
+        </div>
+        <div class="card occupied">
+            <h3>Occupied</h3>
+            <p id="occ-count">0</p>
+        </div>
+        <div class="card total">
+            <h3>Total Capacity</h3>
+            <p id="total-count">0</p>
+        </div>
+    </div>
+
+    <div class="video-container">
+        <div class="live-tag">● LIVE ANALYSIS</div>
+        <img src="{{ url_for('video_feed') }}" width="1100">
+    </div>
+
+    <p style="margin-top: 25px; color: #666; font-size: 14px;">
+        System Status: <span style="color: #00e676;">Connected</span> | 
+        Logging: <span style="color: #00e676;">parking_log.csv</span>
+    </p>
+
+    <script>
+        function updateStats() {
+            fetch('/stats')
+                .then(response => response.json())
+                .then(data => {
+                    // Inject the numbers into the HTML IDs
+                    document.getElementById('free-count').innerText = data.free;
+                    document.getElementById('occ-count').innerText = data.occupied;
+                    document.getElementById('total-count').innerText = data.total;
+                })
+                .catch(err => console.error("Error fetching stats:", err));
+        }
+
+        // Run this function every 1000ms (1 second)
+        setInterval(updateStats, 1000);
+        
+        // Run once on page load
+        updateStats();
+    </script>
+
+</body>
+</html>

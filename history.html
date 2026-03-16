@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Parking History Log</title>
+    <style>
+        body { background: #0f0f0f; color: white; font-family: 'Segoe UI', sans-serif; padding: 40px; }
+        .container { max-width: 900px; margin: auto; }
+        h1 { color: #00e676; border-bottom: 2px solid #333; padding-bottom: 10px; }
+        
+        /* Button Styles */
+        .btn-group { margin-bottom: 20px; display: flex; gap: 10px; }
+        .btn { 
+            padding: 10px 20px; 
+            border-radius: 5px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            cursor: pointer; 
+            border: none;
+        }
+        .btn-export { background: #00e676; color: #000; }
+        .btn-reset { background: #ff1744; color: white; }
+        .back-btn { color: #888; text-decoration: none; display: block; margin-bottom: 10px; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #1a1a1a; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #333; }
+        th { background: #222; color: #00e676; text-transform: uppercase; font-size: 11px; letter-spacing: 1px; }
+        tr:hover { background: #252525; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-btn">← Back to Dashboard</a>
+        <h1>📜 Parking Activity Log</h1>
+
+        <div class="btn-group">
+            <a href="/export_csv" class="btn btn-export">📥 Export to Excel (CSV)</a>
+            
+            <button onclick="confirmReset()" class="btn btn-reset">🗑️ Clear All History</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Timestamp</th>
+                    <th>Free Spaces</th>
+                    <th>Occupied</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                    <td>{{ row[3] }}</td>
+                    <td>{{ row[4] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function confirmReset() {
+            if (confirm("Are you sure you want to delete all historical records? This cannot be undone.")) {
+                fetch('/reset_db')
+                    .then(response => response.json())
+                    .then(data => {
+                        alert(data.message);
+                        location.reload(); // Refresh the page to show empty table
+                    });
+            }
+        }
+    </script>
+</body>
+</html>
